@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>VOLT — متجر التقنية الفاخر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+<div class="topbar">
+  <span class="ar">🚚 شحن مجاني للطلبات فوق 500 ر.س — عرض محدود!</span>
+  <span class="en">🚚 Free Shipping on orders over $100 — Limited Offer!</span>
+</div>
+<nav>
+  <a href="#" class="nav-logo">V<span>O</span>LT</a>
+  <div class="nav-search">
+    <span class="s-icon">🔍</span>
+    <input type="text" id="searchInput" oninput="filterProducts()" placeholder="ابحث عن منتج...">
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="toggleLang()">EN / ع</button>
+    <button class="nav-btn">🤍 <span class="ar">المفضلة</span><span class="en">Wishlist</span></button>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 <span class="ar">السلة</span><span class="en">Cart</span>
+      <div class="cart-count" id="cartCount">0</div>
+    </button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div>
+    <div class="hero-tag"><span class="ar">✦ مجموعة 2025</span><span class="en">✦ Collection 2025</span></div>
+    <h1 class="hero-h1">
+      <span class="ar">تقنية<br><em>تتفوق</em><br>على التوقعات</span>
+      <span class="en">Technology<br><em>Beyond</em><br>Expectations</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="ar">اكتشف أحدث الإلكترونيات الفاخرة — من الهواتف الذكية إلى أجهزة المنزل الذكي.</span>
+      <span class="en">Discover the latest luxury electronics — from smartphones to smart home devices.</span>
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-gold"><span class="ar">تسوق الآن ←</span><span class="en">Shop Now →</span></a>
+      <a href="#featured" class="btn-outline"><span class="ar">العروض المميزة</span><span class="en">Featured Deals</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">+500</div><div class="stat-l"><span class="ar">منتج</span><span class="en">Products</span></div></div>
+      <div><div class="stat-n">98%</div><div class="stat-l"><span class="ar">رضا العملاء</span><span class="en">Satisfaction</span></div></div>
+      <div><div class="stat-n">24h</div><div class="stat-l"><span class="ar">توصيل سريع</span><span class="en">Delivery</span></div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="fb fb-1"><span class="fb-icon">⚡</span><div><div class="fb-val">4.9 ★</div><div class="fb-lbl"><span class="ar">تقييم المتجر</span><span class="en">Store Rating</span></div></div></div>
+    <div class="hero-device">
+      <div class="device-top">
+        <div class="device-badge"><span class="ar">جديد</span><span class="en">NEW</span></div>
+        <div class="device-emoji">📱</div>
+      </div>
+      <div class="device-body">
+        <div class="device-name"><span class="ar">iPhone 16 Pro Max</span><span class="en">iPhone 16 Pro Max</span></div>
+        <div class="device-sub"><span class="ar">6.9" · كاميرا 50MP · A18 Pro</span><span class="en">6.9" · 50MP Camera · A18 Pro</span></div>
+        <div class="device-price"><span class="ar">5,299 ر.س</span><span class="en">$1,429</span></div>
+        <button class="device-btn" onclick="addToCartById(2)"><span class="ar">أضف للسلة 🛒</span><span class="en">Add to Cart 🛒</span></button>
+      </div>
+    </div>
+    <div class="fb fb-2"><span class="fb-icon">🏆</span><div><div class="fb-val">+12K</div><div class="fb-lbl"><span class="ar">عميل سعيد</span><span class="en">Happy Clients</span></div></div></div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="sec-head reveal">
+    <div><div class="sec-label"><span class="ar">تصفح حسب الفئة</span><span class="en">Browse by Category</span></div>
+    <h2 class="sec-h2"><span class="ar">الأقسام <em>الرئيسية</em></span><span class="en"><em>Main</em> Categories</span></h2></div>
+  </div>
+  <div class="cats-grid reveal">
+    <div class="cat-card active" onclick="filterCat('all',this)"><div class="cat-icon">🌐</div><div class="cat-name"><span class="ar">الكل</span><span class="en">All</span></div><div class="cat-count">12 <span class="ar">منتج</span><span class="en">items</span></div></div>
+    <div class="cat-card" onclick="filterCat('phones',this)"><div class="cat-icon">📱</div><div class="cat-name"><span class="ar">هواتف</span><span class="en">Phones</span></div><div class="cat-count">4 <span class="ar">منتجات</span><span class="en">items</span></div></div>
+    <div class="cat-card" onclick="filterCat('laptops',this)"><div class="cat-icon">💻</div><div class="cat-name"><span class="ar">لابتوب</span><span class="en">Laptops</span></div><div class="cat-count">3 <span class="ar">منتجات</span><span class="en">items</span></div></div>
+    <div class="cat-card" onclick="filterCat('audio',this)"><div class="cat-icon">🎧</div><div class="cat-name"><span class="ar">صوتيات</span><span class="en">Audio</span></div><div class="cat-count">3 <span class="ar">منتجات</span><span class="en">items</span></div></div>
+    <div class="cat-card" onclick="filterCat('smart',this)"><div class="cat-icon">⌚</div><div class="cat-name"><span class="ar">ساعات ذكية</span><span class="en">Smartwatch</span></div><div class="cat-count">3 <span class="ar">منتجات</span><span class="en">items</span></div></div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="sec-head reveal">
+    <div><div class="sec-label"><span class="ar">أحدث المنتجات</span><span class="en">Latest Products</span></div>
+    <h2 class="sec-h2"><span class="ar">منتجات <em>مختارة</em></span><span class="en"><em>Curated</em> Products</span></h2></div>
+    <a href="#" class="see-all"><span class="ar">عرض الكل ←</span><span class="en">View All →</span></a>
+  </div>
+  <div class="filter-bar reveal">
+    <span class="filter-label"><span class="ar">ترتيب:</span><span class="en">Sort:</span></span>
+    <div class="filter-chips">
+      <button class="chip active" onclick="sortProducts('featured',this)"><span class="ar">مميز</span><span class="en">Featured</span></button>
+      <button class="chip" onclick="sortProducts('price-asc',this)"><span class="ar">السعر: الأقل</span><span class="en">Price: Low</span></button>
+      <button class="chip" onclick="sortProducts('price-desc',this)"><span class="ar">السعر: الأعلى</span><span class="en">Price: High</span></button>
+      <button class="chip" onclick="sortProducts('rating',this)"><span class="ar">الأعلى تقييماً</span><span class="en">Top Rated</span></button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<div class="promo-banner reveal">
+  <div>
+    <div class="promo-tag"><span class="ar">✦ عرض خاص اليوم فقط</span><span class="en">✦ Today's Special Offer</span></div>
+    <h3><span class="ar">اشترِ 2 واحصل على خصم <span style="color:var(--gold)">20%</span></span><span class="en">Buy 2 Get <span style="color:var(--gold)">20%</span> Off</span></h3>
+    <p><span class="ar">على جميع منتجات الصوتيات والساعات الذكية</span><span class="en">On all Audio & Smartwatch products</span></p>
+    <a href="#products" class="btn-gold" style="margin-top:1.2rem;display:inline-flex"><span class="ar">استفد من العرض</span><span class="en">Claim Offer</span></a>
+  </div>
+  <div class="promo-right">
+    <div class="promo-num" id="countdown">23:59:59</div>
+    <div class="promo-desc"><span class="ar">الوقت المتبقي</span><span class="en">Time Remaining</span></div>
+  </div>
+</div>
+
+<section id="featured">
+  <div class="sec-head reveal">
+    <div><div class="sec-label"><span class="ar">أبرز المنتجات</span><span class="en">Top Picks</span></div>
+    <h2 class="sec-h2"><span class="ar">المنتجات <em>المميزة</em></span><span class="en"><em>Featured</em> Products</span></h2></div>
+  </div>
+  <div class="featured-grid reveal">
+    <div class="feat-card feat-big">
+      <div class="feat-img" style="font-size:7rem">💻</div>
+      <div class="feat-body">
+        <div style="font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem;font-family:var(--syne)"><span class="ar">لابتوب</span><span class="en">Laptop</span></div>
+        <h3>MacBook Ultra Pro M4</h3>
+        <p><span class="ar">معالج M4 الثوري، شاشة Liquid Retina XDR، بطارية 22 ساعة — للمحترفين فقط.</span><span class="en">Revolutionary M4 chip, Liquid Retina XDR display, 22-hour battery.</span></p>
+        <div class="feat-foot">
+          <div><div class="feat-price"><span class="ar">12,999 ر.س</span><span class="en">$3,499</span></div><div style="font-size:.68rem;color:var(--text3)"><span class="ar">كان 15,499 ر.س</span><span class="en">Was $4,199</span></div></div>
+          <button class="add-btn" onclick="addToCartById(1)"><span class="ar">🛒 أضف</span><span class="en">🛒 Add</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-img">🎧</div>
+      <div class="feat-body">
+        <h3><span class="ar">سماعات Sony XM6</span><span class="en">Sony XM6 Headphones</span></h3>
+        <p><span class="ar">إلغاء ضوضاء استثنائي وصوت Hi-Res عالي الجودة.</span><span class="en">Exceptional noise cancellation & Hi-Res audio quality.</span></p>
+        <div class="feat-foot">
+          <div class="feat-price"><span class="ar">1,299 ر.س</span><span class="en">$349</span></div>
+          <button class="add-btn" onclick="addToCartById(5)"><span class="ar">🛒 أضف</span><span class="en">🛒 Add</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-img">⌚</div>
+      <div class="feat-body">
+        <h3><span class="ar">Apple Watch Ultra 3</span><span class="en">Apple Watch Ultra 3</span></h3>
+        <p><span class="ar">تيتانيوم، GPS دقيق، بطارية 72 ساعة كاملة.</span><span class="en">Titanium case, precision GPS, 72-hour battery life.</span></p>
+        <div class="feat-foot">
+          <div class="feat-price"><span class="ar">3,999 ر.س</span><span class="en">$1,079</span></div>
+          <button class="add-btn" onclick="addToCartById(8)"><span class="ar">🛒 أضف</span><span class="en">🛒 Add</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="nl-inner reveal">
+    <div class="sec-label"><span class="ar">النشرة البريدية</span><span class="en">Newsletter</span></div>
+    <h2><span class="ar">اشترك واحصل على <em>خصم 10%</em></span><span class="en">Subscribe & Get <em>10% Off</em></span></h2>
+    <p><span class="ar">كن أول من يعلم بالعروض والمنتجات الجديدة</span><span class="en">Be the first to know about offers and new products</span></p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="email@example.com">
+      <button class="btn-gold" onclick="showToast('✅ تم الاشتراك بنجاح!')"><span class="ar">اشترك</span><span class="en">Subscribe</span></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">V<span style="color:var(--gold)">O</span>LT</div>
+      <p><span class="ar">وجهتك الأولى للإلكترونيات الفاخرة. جودة عالية، أسعار منافسة.</span><span class="en">Your premier destination for luxury electronics. High quality, competitive prices.</span></p>
+      <div class="social-links">
+        <a class="soc-btn">𝕏</a><a class="soc-btn">in</a><a class="soc-btn">📘</a><a class="soc-btn">📷</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4><span class="ar">المتجر</span><span class="en">Shop</span></h4>
+      <ul>
+        <li><a href="#"><span class="ar">هواتف ذكية</span><span class="en">Smartphones</span></a></li>
+        <li><a href="#"><span class="ar">لابتوب</span><span class="en">Laptops</span></a></li>
+        <li><a href="#"><span class="ar">صوتيات</span><span class="en">Audio</span></a></li>
+        <li><a href="#"><span class="ar">ساعات ذكية</span><span class="en">Smartwatches</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4><span class="ar">الدعم</span><span class="en">Support</span></h4>
+      <ul>
+        <li><a href="#"><span class="ar">تتبع طلبك</span><span class="en">Track Order</span></a></li>
+        <li><a href="#"><span class="ar">سياسة الإرجاع</span><span class="en">Returns</span></a></li>
+        <li><a href="#"><span class="ar">الضمان</span><span class="en">Warranty</span></a></li>
+        <li><a href="#"><span class="ar">تواصل معنا</span><span class="en">Contact Us</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4><span class="ar">معلومات</span><span class="en">Info</span></h4>
+      <ul>
+        <li><a href="#"><span class="ar">من نحن</span><span class="en">About Us</span></a></li>
+        <li><a href="#"><span class="ar">المدونة</span><span class="en">Blog</span></a></li>
+        <li><a href="#"><span class="ar">الشراكات</span><span class="en">Partners</span></a></li>
+        <li><a href="#"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VOLT Store — <span class="ar">جميع الحقوق محفوظة</span><span class="en">All rights reserved</span></p>
+    <p>💳 Visa · Mastercard · Mada · Apple Pay</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <div class="cart-title">🛒 <span class="ar">سلة التسوق</span><span class="en">Shopping Cart</span></div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-sub"><span><span class="ar">المجموع الفرعي</span><span class="en">Subtotal</span></span><span id="cartSub">—</span></div>
+    <div class="cart-sub"><span><span class="ar">الشحن</span><span class="en">Shipping</span></span><span style="color:var(--green)"><span class="ar">مجاني</span><span class="en">Free</span></span></div>
+    <div class="cart-total"><span><span class="ar">الإجمالي</span><span class="en">Total</span></span><span class="total-price" id="cartTotalEl">—</span></div>
+    <button class="checkout-btn" onclick="showToast('🎉 تم تأكيد طلبك بنجاح!')">
+      <span class="ar">إتمام الشراء ←</span><span class="en">Checkout →</span>
+    </button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
